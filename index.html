@@ -1,0 +1,324 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fawkun IT - Computer Training Center</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#000428,#004e92);
+color:white;
+text-align:center;
+}
+
+header{
+background:black;
+padding:20px;
+font-size:34px;
+font-weight:bold;
+box-shadow:0 0 15px cyan;
+}
+
+nav{
+background:#111;
+padding:10px;
+}
+
+nav button{
+margin:5px;
+padding:10px 16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+background:linear-gradient(45deg,#00eaff,#00ff9d);
+}
+
+section{
+display:none;
+padding:40px 20px;
+}
+
+.active{
+display:block;
+}
+
+.courseBox{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.course{
+background:rgba(0,0,0,0.6);
+padding:20px;
+width:250px;
+border-radius:12px;
+box-shadow:0 0 10px cyan;
+}
+
+.answer{
+display:block;
+margin:10px auto;
+padding:10px;
+width:220px;
+border:none;
+border-radius:6px;
+background:#00eaff;
+cursor:pointer;
+}
+
+input,select{
+padding:10px;
+margin:10px;
+width:220px;
+border-radius:5px;
+border:none;
+}
+
+.gallery img{
+width:200px;
+margin:10px;
+border-radius:10px;
+box-shadow:0 0 10px cyan;
+}
+
+#chatbox{
+background:black;
+padding:10px;
+max-width:300px;
+margin:auto;
+border-radius:10px;
+}
+
+footer{
+background:black;
+padding:15px;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>Fawkun IT</header>
+
+<nav>
+<button onclick="tab('home')">Home</button>
+<button onclick="tab('courses')">Courses</button>
+<button onclick="tab('game')">Quiz Game</button>
+<button onclick="tab('admission')">Admission</button>
+<button onclick="tab('chat')">Help</button>
+<button onclick="tab('contact')">Contact</button>
+</nav>
+
+<section id="home" class="active">
+<h2>Welcome to Fawkun IT</h2>
+<p>Professional Computer Training Center</p>
+<p>Learn modern digital skills and build your future career.</p>
+</section>
+
+<section id="courses">
+
+<h2>Our Courses</h2>
+
+<div class="courseBox">
+
+<div class="course">
+<h3>Computer Office & Application</h3>
+<p>MS Word, Excel, PowerPoint, Typing and Internet skills.</p>
+</div>
+
+<div class="course">
+<h3>Freelancing</h3>
+<p>Learn Fiverr, Upwork and online income skills.</p>
+</div>
+
+<div class="course">
+<h3>Graphics Design</h3>
+<p>Photoshop, Illustrator, Logo design and posters.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="game">
+
+<h2>Computer Quiz Game</h2>
+
+<h3 id="question"></h3>
+
+<button class="answer" onclick="answer(0)"></button>
+<button class="answer" onclick="answer(1)"></button>
+<button class="answer" onclick="answer(2)"></button>
+<button class="answer" onclick="answer(3)"></button>
+
+<p>Score: <span id="score">0</span></p>
+<p>Best Score: <span id="best">0</span></p>
+
+</section>
+
+<section id="admission">
+
+<h2>Student Admission</h2>
+
+<input placeholder="Your Name"><br>
+<input placeholder="Phone Number"><br>
+
+<select>
+<option>Computer Office</option>
+<option>Freelancing</option>
+<option>Graphics Design</option>
+</select>
+
+<br>
+<button>Submit</button>
+
+</section>
+
+<h2>Center Gallery</h2>
+
+<div class="gallery">
+<img src="https://picsum.photos/200?1">
+<img src="https://picsum.photos/200?2">
+<img src="https://picsum.photos/200?3">
+<img src="https://picsum.photos/200?4">
+</div>
+
+</section>
+
+<section id="chat">
+
+<h2>Student Help</h2>
+
+<div id="chatbox">
+<p id="bot">Hello! Ask about courses.</p>
+<input id="userInput" placeholder="Type question">
+<button onclick="reply()">Send</button>
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2>Contact Fawkun IT</h2>
+
+<p>📞 Phone: 01721948319</p>
+<p>📍 Address: Plaza, Saidpur, Bangladesh</p>
+
+</section>
+
+<footer>
+© 2026 Fawkun IT
+</footer>
+
+<script>
+
+function tab(id){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+const quiz=[
+{
+q:"What does CPU stand for?",
+a:["Central Processing Unit","Central Program Unit","Computer Processing User","Control Processing Unit"],
+c:0
+},
+{
+q:"Which company created Windows?",
+a:["Apple","Microsoft","Google","Intel"],
+c:1
+},
+{
+q:"Which device moves the cursor?",
+a:["Keyboard","Mouse","Printer","Monitor"],
+c:1
+},
+{
+q:"Which software is used for graphics design?",
+a:["Photoshop","Excel","Chrome","Notepad"],
+c:0
+}
+];
+
+let i=0;
+let score=0;
+
+function load(){
+let q=quiz[i];
+document.getElementById("question").innerText=q.q;
+
+let btn=document.querySelectorAll(".answer");
+
+btn.forEach((b,index)=>{
+b.innerText=q.a[index];
+});
+}
+
+function answer(n){
+
+if(n===quiz[i].c){
+score++;
+document.getElementById("score").innerText=score;
+}
+
+i++;
+
+if(i<quiz.length){
+load();
+}else{
+document.getElementById("question").innerText="Quiz Finished!";
+saveScore();
+}
+
+}
+
+function saveScore(){
+
+let best=localStorage.getItem("best")||0;
+
+if(score>best){
+localStorage.setItem("best",score);
+best=score;
+}
+
+document.getElementById("best").innerText=best;
+
+}
+
+load();
+document.getElementById("best").innerText=localStorage.getItem("best")||0;
+
+function reply(){
+
+let text=document.getElementById("userInput").value.toLowerCase();
+
+let response="Please contact 01721948319";
+
+if(text.includes("course"))
+response="We offer Computer Office, Freelancing, and Graphics Design.";
+
+if(text.includes("address"))
+response="Our center is in Plaza, Saidpur, Bangladesh.";
+
+if(text.includes("phone"))
+response="Call us at 01721948319.";
+
+document.getElementById("bot").innerText=response;
+
+}
+
+</script>
+
+</body>
+</html>
+```
